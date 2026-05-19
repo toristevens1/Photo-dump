@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF8F5;
+  --foreground: #48596B;
+  --card: #EFEAE4;
+  --border: #E0D8CF;
+  --coral: #FF6B6B;
+  --tan: #A68A69;
+  --sky: #AECAE8;
+  --navy: #48596B;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+/* Safe area padding for mobile PWA */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 5rem); }
+
+/* Glass card base */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, #EFEAE4 25%, #E0D8CF 50%, #EFEAE4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Scrollbar hide */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Photo grid masonry-like */
+.photo-grid {
+  columns: 2;
+  column-gap: 0.75rem;
+}
+.photo-grid > * {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .min-touch { min-height: 44px; min-width: 44px; }
+}
