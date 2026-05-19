@@ -1,11 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ['fluent-ffmpeg', 'ffmpeg-static'],
-    serverActions: {
-      bodySizeLimit: '500mb',
-    },
-  },
+  serverExternalPackages: ['fluent-ffmpeg', 'ffmpeg-static'],
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**.pinimg.com' },
